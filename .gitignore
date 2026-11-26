@@ -1,0 +1,4 @@
+dns_ssl_denetim.py
+dns_ssl_durum.json
+__pycache__/
+*.pyc
