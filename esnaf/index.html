@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afşin &amp; Elbistan İşletme Demo Vitrini (5 Sektör / 36 İşletme)</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --slate: #334155;
+      --muted: #64748b;
+      --green: #16a34a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: #0f172a;
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .topbar {
+      background: var(--primary);
+      color: #e2e8f0;
+      font-size: 13px;
+      padding: 9px 16px;
+      text-align: center;
+    }
+    .topbar strong { color: #fde68a; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 19px; letter-spacing: -0.3px; color: var(--primary); }
+    .brand span { color: var(--accent); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #1e293b 100%);
+      color: #fff;
+      padding: 52px 20px 64px;
+    }
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      color: #fde68a;
+      border: 1px solid rgba(255,255,255,0.24);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(27px, 3.8vw, 42px);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+    .hero p {
+      color: #e2e8f0;
+      font-size: 16px;
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-wa {
+      background: var(--green);
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 22px rgba(22,163,74,0.3);
+    }
+    .btn-call {
+      background: #fff;
+      color: var(--primary);
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-photo-wrap {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.35);
+      border: 3px solid rgba(255,255,255,0.18);
+      background: #0f172a;
+    }
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-photo-caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(15,23,42,0.82);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero-photo-caption span.pill {
+      background: var(--accent);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .stats-bar {
+      max-width: 1140px;
+      margin: -28px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+    .stats-grid {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      overflow: hidden;
+    }
+    .stat-item {
+      padding: 18px 20px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item .k { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-item .v { font-size: 15px; color: var(--primary); font-weight: 800; margin-top: 4px; }
+    section { max-width: 1140px; margin: 0 auto; padding: 54px 20px; }
+    .sec-title { font-size: 26px; font-weight: 800; margin-bottom: 8px; color: var(--primary); }
+    .sec-sub { color: var(--muted); margin-bottom: 28px; font-size: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+      display: block;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,0.08); }
+    .card-thumb {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .card .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 8px; color: var(--primary); }
+    .card p { font-size: 14px; color: var(--slate); margin-bottom: 12px; }
+    .card .card-link { color: var(--green); font-weight: 700; font-size: 14px; }
+    .cta-box {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 22px;
+      padding: 36px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .cta-box p { color: #cbd5e1; margin-top: 6px; font-size: 15px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 20px 80px;
+      color: var(--muted);
+      font-size: 13px;
+      background: #fff;
+    }
+    .floating-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--green);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 10px 28px rgba(22,163,74,0.38);
+      z-index: 60;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #0f172a;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    @media (max-width: 860px) {
+      .hero-inner, .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat-item { border-bottom: 1px solid var(--border); }
+      .hero { padding: 36px 18px 54px; }
+      .hero-photo-wrap img { height: 230px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const LEADS = [{"no": 1, "grup": 1, "grup_ad": "Acil Servis & Usta", "sektor": "cekici", "slug": "baspinar-oto-cekici", "ad": "Başpınar Oto Çekici", "ilce": "Afşin", "telefon": "0543 281 28 00", "wa": "905432812800", "adres": "Afşin Sanayi Sitesi, Afşin / Kahramanmaraş", "vurgu": "Afşin ve Çevresinde 7/24 Hızlı, Sigortalı Oto Kurtarma & Yol Yardım"}, {"no": 2, "grup": 1, "grup_ad": "Acil Servis & Usta", "sektor": "cekici", "slug": "menderes-kizilay-oto-kurtarici", "ad": "Menderes Kızılay Oto Kurtarıcı", "ilce": "Afşin", "telefon": "0545 360 54 25", "wa": "905453605425", "adres": "Sevindikli / Afşin Merkez, Afşin / Kahramanmaraş", "vurgu": "Gece Gündüz 15 Dakikada Yanınızda — Güvenli Araç Taşıma ve Kurtarma"}, {"no": 3, "grup": 1, "grup_ad": "Acil Servis & Usta", "sektor": "nakliyat", "slug": "afsinliler-evden-eve-nakliyat", "ad": "Afşinliler Evden Eve Nakliyat", "ilce": "Afşin", "telefon": "0541 661 78 40", "wa": "905416617840", "adres": "Afşin Merkez, Afşin / Kahramanmaraş", "vurgu": "Asansörlü, Sigortalı ve Özenli Ambalajlı Evden Eve Taşımacılık"}, {"no": 4, "grup": 1, "grup_ad": "Acil Servis & Usta", "sektor": "kombi", "slug": "turan-teknik-kombi-servisi", "ad": "Turan Teknik Kombi Servisi", "ilce": "Elbistan", "telefon": "0546 526 46 90", "wa": "905465264690", "adres": "Elbistan Merkez, Elbistan / Kahramanmaraş", "vurgu": "Elbistan'da Aynı Gün Kombi Arıza Tamiri, Yıllık Bakım ve Petek Temizliği"}, {"no": 5, "grup": 1, "grup_ad": "Acil Servis & Usta", "sektor": "kombi", "slug": "ahmet-adil-dogan-kombi-isi-pompasi", "ad": "Ahmet Adil Doğan Kombi & Isı Pompası", "ilce": "Elbistan", "telefon": "0532 100 78 06", "wa": "905321007806", "adres": "Elbistan Merkez, Elbistan / Kahramanmaraş", "vurgu": "Kombi, Isı Pompası ve Doğalgaz Tesisatında Garantili Teknik Servis"}, {"no": 6, "grup": 1, "grup_ad": "Acil Servis & Usta", "sektor": "cilingir", "slug": "umut-anahtar-cilingir", "ad": "Umut Anahtar & Çilingir", "ilce": "Elbistan", "telefon": "0542 732 83 51", "wa": "905427328351", "adres": "Elbistan Merkez, Elbistan / Kahramanmaraş", "vurgu": "7/24 Hasarsız Kapı Açma, Oto Anahtar ve Yüksek Güvenlikli Kilit Değişimi"}, {"no": 7, "grup": 1, "grup_ad": "Acil Servis & Usta", "sektor": "cilingir", "slug": "ebrar-kilit-cilingir", "ad": "Ebrar Kilit & Çilingir", "ilce": "Elbistan", "telefon": "0535 241 05 90", "wa": "905352410590", "adres": "Elbistan Merkez, Elbistan / Kahramanmaraş", "vurgu": "Elbistan'da 15 Dakikada Acil Çilingir, Çelik Kapı ve Kasa Kilit Çözümleri"}, {"no": 8, "grup": 2, "grup_ad": "Diş Kliniği, Veteriner & Sağlık", "sektor": "dis", "slug": "ozel-afsin-uzman-dis-poliklinigi", "ad": "Özel Afşin Uzman Diş Polikliniği", "ilce": "Afşin", "telefon": "0554 011 54 57", "wa": "905540115457", "adres": "Yeşilyurt Mah. Müftü Salim Cad. No:15, Afşin / Kahramanmaraş", "vurgu": "Afşin'de Modern İmplant, Zirkonyum, Estetik Gülüş Tasarımı ve Ağrısız Tedavi"}, {"no": 9, "grup": 2, "grup_ad": "Diş Kliniği, Veteriner & Sağlık", "sektor": "dis", "slug": "afsin-gloria-dent", "ad": "Afşin Gloria Dent Ağız ve Diş Sağlığı", "ilce": "Afşin", "telefon": "0532 012 33 46", "wa": "905320123346", "adres": "Gönenler Market Yanı, Afşin / Kahramanmaraş", "vurgu": "Sağlıklı ve Özgüvenli Gülüşler İçin Dijital Diş Hekimliği ve Uzman Kadro"}, {"no": 10, "grup": 2, "grup_ad": "Diş Kliniği, Veteriner & Sağlık", "sektor": "veteriner", "slug": "afsin-veteriner-klinigi", "ad": "Afşin Veteriner Kliniği", "ilce": "Afşin", "telefon": "0551 468 01 92", "wa": "905514680192", "adres": "Dedebaba Mah. Osmanbey Sk. No:12/B, Afşin / Kahramanmaraş", "vurgu": "Kedi, Köpek ve Tüm Evcil Dostlarınız İçin Şefkatli Muayene, Aşı ve Tedavi"}, {"no": 11, "grup": 2, "grup_ad": "Diş Kliniği, Veteriner & Sağlık", "sektor": "veteriner", "slug": "afsin-umay-veteriner-klinigi", "ad": "Afşin Umay Veteriner Kliniği", "ilce": "Afşin", "telefon": "0543 803 27 33", "wa": "905438032733", "adres": "Dedebaba Mah. Metehan Sk. No:9/A, Afşin / Kahramanmaraş", "vurgu": "Evcil Hayvan Aşı Takibi, Cerrahi Müdahale ve Koruyucu Veteriner Hekimlik"}, {"no": 12, "grup": 2, "grup_ad": "Diş Kliniği, Veteriner & Sağlık", "sektor": "veteriner", "slug": "turkkahraman-veterinerlik", "ad": "Türkkahraman Veterinerlik", "ilce": "Afşin", "telefon": "0344 511 29 60", "wa": "", "adres": "Dedebaba Mah. Atatürk Cad. No:134, Afşin / Kahramanmaraş", "vurgu": "Afşin'de Güvenilir Hayvan Sağlığı, Muayene, Aşı ve Veteriner Danışmanlığı"}, {"no": 13, "grup": 2, "grup_ad": "Diş Kliniği, Veteriner & Sağlık", "sektor": "veteriner", "slug": "ayhan-kiragil-veteriner-klinigi", "ad": "Ayhan Kıragil Veteriner Kliniği", "ilce": "Elbistan", "telefon": "0344 413 94 71", "wa": "", "adres": "Pınarbaşı Mah. Vatan Cad. No:14 D:2, Elbistan / Kahramanmaraş", "vurgu": "Elbistan'da Evcil Dostlarınız İçin Modern Teşhis, Tedavi ve Aşı Hizmetleri"}, {"no": 14, "grup": 2, "grup_ad": "Diş Kliniği, Veteriner & Sağlık", "sektor": "diyetisyen", "slug": "diyetisyen-rabia-taskin", "ad": "Diyetisyen Rabia Taşkın", "ilce": "Elbistan", "telefon": "0542 119 46 00", "wa": "905421194600", "adres": "Ceyhan Mah. Dulkadiroğlu Cad. No:75/B, Elbistan / Kahramanmaraş", "vurgu": "Kişiye Özel Sürdürülebilir Beslenme Programı, Vücut Analizi ve Online Takip"}, {"no": 15, "grup": 2, "grup_ad": "Diş Kliniği, Veteriner & Sağlık", "sektor": "diyetisyen", "slug": "diyetisyen-kubra-esenceli-cayir", "ad": "Diyetisyen Kübra Esenceli Çayır", "ilce": "Elbistan", "telefon": "0530 660 01 92", "wa": "905306600192", "adres": "Güneşli Mah. Hulusi Efendi Blv. No:13, Elbistan / Kahramanmaraş", "vurgu": "Sağlıklı Kilo Yönetimi, Gebelik & Hastalıklarda Bilimsel Beslenme Danışmanlığı"}, {"no": 16, "grup": 3, "grup_ad": "Cam Balkon, PVC & Mobilya", "sektor": "cambalkon", "slug": "alpaylar-cam-balkon-pvc", "ad": "Alpaylar Cam Balkon & PVC", "ilce": "Elbistan", "telefon": "0543 494 29 22", "wa": "905434942922", "adres": "Orhangazi Mah., Elbistan / Kahramanmaraş", "vurgu": "Elbistan'da Isıcamlı Cam Balkon, PVC Pencere ve Alüminyum Doğrama Sistemleri"}, {"no": 17, "grup": 3, "grup_ad": "Cam Balkon, PVC & Mobilya", "sektor": "cambalkon", "slug": "uzmanlar-cam-balkon-pvc", "ad": "Uzmanlar Cam Balkon & PVC", "ilce": "Elbistan", "telefon": "0543 250 56 65", "wa": "905432505665", "adres": "Cumhuriyet Mah. Gediz Sk., Elbistan / Kahramanmaraş", "vurgu": "Ücretsiz Keşif, Özel Ölçü İmalat ve Temiz Montajla Modern Cam Balkonlar"}, {"no": 18, "grup": 3, "grup_ad": "Cam Balkon, PVC & Mobilya", "sektor": "cambalkon", "slug": "kristal-cam-balkon-elbistan", "ad": "Kristal Cam Balkon", "ilce": "Elbistan", "telefon": "0536 301 92 60", "wa": "905363019260", "adres": "Kızılcaoba Mah. Kışla Cad. No:96/B, Elbistan / Kahramanmaraş", "vurgu": "Dört Mevsim Kullanım Sunan Katlanır, Sürme ve Isıcamlı Cam Balkon Çözümleri"}, {"no": 19, "grup": 3, "grup_ad": "Cam Balkon, PVC & Mobilya", "sektor": "cambalkon", "slug": "atlas-pvc-cam-balkon-afsin", "ad": "Atlas PVC & Cam Balkon", "ilce": "Afşin", "telefon": "0535 465 63 80", "wa": "905354656380", "adres": "Kale Mah. Afşinbey Cad. No:17/A, Afşin / Kahramanmaraş", "vurgu": "Afşin'de Yüksek Yalıtımlı PVC Doğrama, Cam Balkon ve Duşakabin Uygulamaları"}, {"no": 20, "grup": 3, "grup_ad": "Cam Balkon, PVC & Mobilya", "sektor": "cambalkon", "slug": "adil-pen-pvc-afsin", "ad": "Adil Pen PVC Sistemleri", "ilce": "Afşin", "telefon": "0544 250 20 23", "wa": "905442502023", "adres": "Eski Sanayi Sitesi 3. Blok No:1, Afşin / Kahramanmaraş", "vurgu": "Uzun Ömürlü PVC Kapı, Pencere, Sineklik ve Cam Balkon İmalatı"}, {"no": 21, "grup": 3, "grup_ad": "Cam Balkon, PVC & Mobilya", "sektor": "mobilya", "slug": "sahin-ahsap-mobilya-dekorasyon", "ad": "Şahin Ahşap Mobilya & Dekorasyon", "ilce": "Elbistan", "telefon": "0542 562 71 52", "wa": "905425627152", "adres": "Orhangazi Mah. Elbistan Sanayi Sitesi, Elbistan / Kahramanmaraş", "vurgu": "Özel Ölçü Mutfak Dolabı, İç Oda Kapısı ve Modern Ev Dekorasyonu"}, {"no": 22, "grup": 3, "grup_ad": "Cam Balkon, PVC & Mobilya", "sektor": "mobilya", "slug": "elit-mobilya-dekorasyon-elbistan", "ad": "Elit Mobilya & Dekorasyon", "ilce": "Elbistan", "telefon": "0544 538 94 60", "wa": "905445389460", "adres": "Orhangazi Mah. Sanayi Sitesi 6. Sk. No:2, Elbistan / Kahramanmaraş", "vurgu": "Evinize Özel Tasarım Mutfak, Vestiyer, Giyinme Odası ve TV Ünitesi İmalatı"}, {"no": 23, "grup": 3, "grup_ad": "Cam Balkon, PVC & Mobilya", "sektor": "mobilya", "slug": "gevher-mobilya-afsin", "ad": "Gevher Mobilya İmalat", "ilce": "Afşin", "telefon": "0542 239 33 49", "wa": "905422393349", "adres": "Yeni Sanayi Sitesi Sanayi Camii Yanı, Afşin / Kahramanmaraş", "vurgu": "Afşin'de Usta İşçilikle Özel Mutfak Dolabı, Gardırop ve Ahşap Mobilya İmalatı"}, {"no": 24, "grup": 4, "grup_ad": "Güzellik, Düğün & Fotoğraf", "sektor": "guzellik", "slug": "tansu-arslaner-guzellik-salonu", "ad": "Tansu Arslaner Güzellik Salonu", "ilce": "Afşin", "telefon": "0546 446 29 20", "wa": "905464462920", "adres": "Eski Ziraat Odası Karşısı, Afşin / Kahramanmaraş", "vurgu": "Afşin'de Profesyonel Cilt Bakımı, Lazer Epilasyon ve Kişisel Bakım Hizmetleri"}, {"no": 25, "grup": 4, "grup_ad": "Güzellik, Düğün & Fotoğraf", "sektor": "dugun", "slug": "prestij-dugun-sarayi-elbistan", "ad": "Prestij Sosyal Tesisleri & Düğün Sarayı", "ilce": "Elbistan", "telefon": "0541 515 32 18", "wa": "905415153218", "adres": "Karaelbistan Mah. Kahramanmaraş Blv. No:54/C, Elbistan / Kahramanmaraş", "vurgu": "Hayalinizdeki Düğün, Nişan ve Özel Davetler İçin Geniş ve Şık Salon"}, {"no": 26, "grup": 4, "grup_ad": "Güzellik, Düğün & Fotoğraf", "sektor": "dugun", "slug": "salon-eftelya-elbistan", "ad": "Salon Eftelya Kına & Düğün Salonu", "ilce": "Elbistan", "telefon": "0546 846 34 46", "wa": "905468463446", "adres": "Recep Tayyip Erdoğan Bulvarı, Elbistan / Kahramanmaraş", "vurgu": "Unutulmaz Kına Geceleri, Nişan ve Düğün Organizasyonları Tek Çatı Altında"}, {"no": 27, "grup": 4, "grup_ad": "Güzellik, Düğün & Fotoğraf", "sektor": "dugun", "slug": "elbistan-alyans-dugun-sarayi", "ad": "Elbistan Alyans Düğün Sarayı", "ilce": "Elbistan", "telefon": "0543 830 90 26", "wa": "905438309026", "adres": "Semerkant Cad. Kavaktepe, Elbistan / Kahramanmaraş", "vurgu": "Modern Ses-Işık Sistemi ve Profesyonel Ekiple Kusursuz Düğün Davetleri"}, {"no": 28, "grup": 4, "grup_ad": "Güzellik, Düğün & Fotoğraf", "sektor": "fotograf", "slug": "foto-saray-afsin", "ad": "Foto Saray Stüdyo", "ilce": "Afşin", "telefon": "0543 477 23 45", "wa": "905434772345", "adres": "Atatürk Cad. Ulu Cami Karşısı, Afşin / Kahramanmaraş", "vurgu": "Düğün Dış Çekimi, Hikaye Klibi, Stüdyo Portre ve Özel Albüm Tasarımı"}, {"no": 29, "grup": 4, "grup_ad": "Güzellik, Düğün & Fotoğraf", "sektor": "fotograf", "slug": "foto-model-afsin", "ad": "Foto Model Stüdyo", "ilce": "Afşin", "telefon": "0344 511 75 11", "wa": "", "adres": "Elçibey Cad., Afşin / Kahramanmaraş", "vurgu": "Afşin'de Profesyonel Düğün Fotoğrafçılığı, Stüdyo Çekim ve Video Prodüksiyon"}, {"no": 30, "grup": 5, "grup_ad": "Mimarlık, Mühendislik & Mali Müşavirlik", "sektor": "mimarlik", "slug": "altin-yapi-mimarlik-muhendislik", "ad": "Altın Yapı Mimarlık & Mühendislik", "ilce": "Elbistan", "telefon": "0539 493 46 41", "wa": "905394934641", "adres": "Güneşli Mah. Çağlar Sk. No:4Z2, Elbistan / Kahramanmaraş", "vurgu": "Elbistan'da Mimari Proje, Statik Mühendislik ve Anahtar Teslim Yapı Danışmanlığı"}, {"no": 31, "grup": 5, "grup_ad": "Mimarlık, Mühendislik & Mali Müşavirlik", "sektor": "mimarlik", "slug": "goren-muhendislik-ic-mimarlik", "ad": "Gören Mühendislik & İç Mimarlık", "ilce": "Elbistan", "telefon": "0554 780 39 77", "wa": "905547803977", "adres": "TT İş Merkezi Kat:2 D:22, Elbistan / Kahramanmaraş", "vurgu": "3D İç Mimarlık Tasarımı, Mühendislik Projeleri ve Modern Uygulama Çözümleri"}, {"no": 32, "grup": 5, "grup_ad": "Mimarlık, Mühendislik & Mali Müşavirlik", "sektor": "mimarlik", "slug": "se-ra-muhendislik-mimarlik", "ad": "Se-Ra Mühendislik & Mimarlık", "ilce": "Afşin", "telefon": "0506 658 34 46", "wa": "905066583446", "adres": "Yeşilyurt Mah. Hükümet Konağı Karşısı, Afşin / Kahramanmaraş", "vurgu": "Afşin'de Estetik Mimari Tasarım, Güvenli Mühendislik ve Ruhsat Proje Süreçleri"}, {"no": 33, "grup": 5, "grup_ad": "Mimarlık, Mühendislik & Mali Müşavirlik", "sektor": "mimarlik", "slug": "mizan-mimarlik-afsin", "ad": "Mizan Mimarlık", "ilce": "Afşin", "telefon": "0507 962 38 89", "wa": "905079623889", "adres": "Pınarbaşı Mah. Eshab-ı Kehf Cad. Doruk Apt. No:1, Afşin / Kahramanmaraş", "vurgu": "Çağdaş Konut, Ticari Yapı ve İç Mekan Tasarımında Yenilikçi Mimari Çözümler"}, {"no": 34, "grup": 5, "grup_ad": "Mimarlık, Mühendislik & Mali Müşavirlik", "sektor": "mimarlik", "slug": "karabulut-mimarlik-afsin", "ad": "Karabulut Mimarlık", "ilce": "Afşin", "telefon": "0532 724 34 89", "wa": "905327243489", "adres": "Atatürk Cad. No:2 Kat:2, Afşin / Kahramanmaraş", "vurgu": "Yüksek Mimar Güvencesiyle Konut, Villa ve Ticari Yapı Proje Tasarımı"}, {"no": 35, "grup": 5, "grup_ad": "Mimarlık, Mühendislik & Mali Müşavirlik", "sektor": "harita", "slug": "serdar-atas-harita-muhendislik", "ad": "Serdar Ataş Harita Mühendislik", "ilce": "Elbistan", "telefon": "0543 830 82 82", "wa": "905438308282", "adres": "Güneşli Mah. Cumhuriyet Cad. No:1, Elbistan / Kahramanmaraş", "vurgu": "Elbistan'da İfraz, Tevhit, Aplikasyon, Halihazır Harita ve İmar Danışmanlığı"}, {"no": 36, "grup": 5, "grup_ad": "Mimarlık, Mühendislik & Mali Müşavirlik", "sektor": "musavir", "slug": "smmm-cetin-kuzdan-mali-musavirlik", "ad": "SMMM M. Çetin Kuzdan Mali Müşavirlik", "ilce": "Afşin", "telefon": "0505 233 11 67", "wa": "905052331167", "adres": "Atatürk Cad. Belediye Pasajı Kat:2, Afşin / Kahramanmaraş", "vurgu": "Şirket Kuruluşu, Vergi Danışmanlığı, E-Defter ve Kurumsal Muhasebe Hizmetleri"}];
+    const THEMES = {"cekici": {"label": "7/24 Oto Kurtarma & Yol Yardım", "primary": "#0f172a", "accent": "#ea580c", "accent_soft": "#ffedd5", "cta_wa": "WhatsApp'tan Konum Gönder", "cta_call": "Acil Çekici Çağır", "wa_prefill": "Merhaba {ad}, yolda kaldım / oto kurtarma hizmeti hakkında bilgi ve konum paylaşmak istiyorum.", "img": "img/cekici.jpg", "img_caption": "7/24 Hızlı & Sigortalı Oto Kurtarma Filosu", "stats": [["Müdahale Süresi", "15–25 Dakika"], ["Hizmet Saatleri", "7/24 Gece Gündüz"], ["Hizmet Bölgesi", "{ilce} & Çevre Yolları"], ["Taşıma Güvencesi", "Sigortalı & Hasarsız"]], "services": [["Acil Oto Kurtarma", "Kaza, arıza veya yoldan çıkma durumlarında hidrolik kayar kasa çekicimizle aracınızı güvenle alıyoruz."], ["Şehirler Arası Araç Taşıma", "Binek, ticari ve sıfır araçlarınızı Türkiye'nin her iline sigortalı ve zamanında ulaştırıyoruz."], ["Akü Takviye & Yol Yardım", "Lastik, akü veya yakıt kaynaklı yolda kalmalarda en hızlı yol yardım desteği sağlıyoruz."]], "pitch_hook": "yolda kalan sürücüler Google'da '{ilce} çekici' yazdığında doğrudan sizi tek tıkla arayabilsin"}, "nakliyat": {"label": "Asansörlü & Sigortalı Evden Eve Nakliyat", "primary": "#1e3a5f", "accent": "#0284c7", "accent_soft": "#e0f2fe", "cta_wa": "WhatsApp'tan Fiyat Al", "cta_call": "Hemen Ara & Ekspertiz İste", "wa_prefill": "Merhaba {ad}, evden eve nakliyat için ücretsiz fiyat teklifi almak istiyorum.", "img": "img/nakliyat.jpg", "img_caption": "Özenli Ambalaj & Asansörlü Güvenli Taşımacılık", "stats": [["Taşıma Sistemi", "Asansörlü & Sigortalı"], ["Ambalajlama", "Çift Kat Koruyucu"], ["Hizmet Ağı", "Şehir İçi & Şehirler Arası"], ["Fiyatlandırma", "Ücretsiz Ekspertiz"]], "services": [["Asansörlü Evden Eve Taşıma", "Yüksek katlarda eşyalarınıza zarar gelmeden dış cephe asansörüyle hızlı ve güvenli nakliyat."], ["Profesyonel Ambalaj & Montaj", "Mobilyalarınız marangoz ekibimizce sökülür, havalı patpatla sarılır ve yeni evinizde kurulur."], ["Şehirler Arası Sigortalı Nakliye", "{ilce} çıkışlı tüm illere tam kapsamlı taşıma sigortasıyla zamanında teslimat."]], "pitch_hook": "taşınacak aileler Google'da '{ilce} evden eve nakliyat' aradığında doğrudan sizden teklif alsın"}, "kombi": {"label": "Kombi, Klima & Isı Pompası Teknik Servisi", "primary": "#0f2942", "accent": "#0ea5e9", "accent_soft": "#e0f2fe", "cta_wa": "WhatsApp'tan Arıza Bildir", "cta_call": "Aynı Gün Servis Çağır", "wa_prefill": "Merhaba {ad}, kombi/klima bakım veya arıza servisi için randevu almak istiyorum.", "img": "img/kombi.jpg", "img_caption": "Garantili Parça & Aynı Gün Yerinde Teknik Servis", "stats": [["Servis Hızı", "Aynı Gün Müdahale"], ["İşçilik & Parça", "1 Yıl Garantili"], ["Hizmet Bölgesi", "{ilce} Tüm Mahalleler"], ["Uzmanlık", "Tüm Kombi & Klima Markaları"]], "services": [["Kombi Arıza Tamiri & Bakım", "Isıtmama, sıcak su kesintisi ve hata kodlarına yerinde kesin çözüm ve yıllık tasarruf bakımı."], ["Makineyle Petek Temizliği", "İlaçlı ve makineli petek yıkama ile doğalgaz faturanızı düşürür, evinizi daha iyi ısıtırız."], ["Isı Pompası & Klima Servisi", "Montaj, gaz dolumu, periyodik temizlik ve teknik arıza onarımında uzman ekip."]], "pitch_hook": "kombisi bozulan müşteriler Google'da '{ilce} kombi servisi' yazdığında ilk sizin telefonunuz çıksın"}, "cilingir": {"label": "7/24 Acil Çilingir & Anahtarcı", "primary": "#111827", "accent": "#d97706", "accent_soft": "#fef3c7", "cta_wa": "WhatsApp'tan Konum At", "cta_call": "15 Dk'da Çilingir Çağır", "wa_prefill": "Merhaba {ad}, acil çilingir / kilit hizmeti için destek almak istiyorum.", "img": "img/cilingir.jpg", "img_caption": "Hasarsız Kapı Açma & Yüksek Güvenlikli Kilit Sistemleri", "stats": [["Varış Süresi", "15 Dakika"], ["Hizmet Saatleri", "7/24 Nöbetçi Usta"], ["İşlem Garantisi", "Kapıya Zarar Vermeden"], ["Hizmet Bölgesi", "{ilce} Merkez & Çevre"]], "services": [["Hasarsız Çelik Kapı Açma", "Kapıda kaldığınızda kapı ve kilidinize zarar vermeden profesyonel ekipmanla dakikalar içinde açıyoruz."], ["Göbek & Kilit Değişimi", "Yeni taşındığınız ev veya iş yerleri için hırsızlığa dayanıklı yüksek güvenlikli kilit montajı."], ["Oto Çilingir & Yedek Anahtar", "Araç kapısı açma, immobilizer oto anahtar kopyalama ve kasa çilingir hizmetleri."]], "pitch_hook": "kapıda kalanlar Google'da '{ilce} çilingir' aradığında tek dokunuşla sizi arasın"}, "dis": {"label": "Ağız ve Diş Sağlığı Kliniği", "primary": "#0c4a6e", "accent": "#0284c7", "accent_soft": "#e0f2fe", "cta_wa": "WhatsApp'tan Randevu Al", "cta_call": "Hemen Randevu Alın", "wa_prefill": "Merhaba {ad}, diş muayenesi ve tedavi hakkında randevu almak istiyorum.", "img": "img/dis.jpg", "img_caption": "Ferah Klinik Ortamı, Uzman Hekimler & Ağrısız Tedavi", "stats": [["Hijyen Standardı", "%100 Steril Klinik"], ["Teknoloji", "Dijital Görüntüleme"], ["Randevu", "Hızlı Online / WhatsApp"], ["Hasta Memnuniyeti", "Güler Yüzlü Uzman Kadro"]], "services": [["İmplant & Zirkonyum Kaplama", "Doğal diş görünümünde, uzun ömürlü implant ve estetik zirkonyum porselen çözümleri."], ["Gülüş Tasarımı & Beyazlatma", "Lazerle diş beyazlatma, lamina ve estetik dolgu ile sağlıklı ve özgüvenli gülüşler."], ["Kanal, Dolgu & Çocuk Diş Hekimliği", "Ağrısız modern anestezi yöntemleriyle her yaş için konforlu ağız ve diş tedavisi."]], "pitch_hook": "Google'da '{ilce} diş kliniği' arayan hastalar kliniğinizin modern yüzünü görüp tek tıkla WhatsApp'tan randevu alabilsin"}, "veteriner": {"label": "Veteriner Kliniği & Hayvan Sağlığı", "primary": "#064e3b", "accent": "#059669", "accent_soft": "#d1fae5", "cta_wa": "WhatsApp'tan Randevu Al", "cta_call": "Kliniği Hemen Ara", "wa_prefill": "Merhaba {ad}, evcil dostum için muayene/aşı randevusu almak istiyorum.", "img": "img/veteriner.jpg", "img_caption": "Kedi, Köpek ve Tüm Can Dostlarınız İçin Şefkatli Bakım", "stats": [["Uzmanlık", "Kedi, Köpek & Çiftlik"], ["Aşı & Takip", "Dijital Aşı Takvimi"], ["Teşhis & Tedavi", "Modern Klinik Ekipmanı"], ["Konum", "{ilce} Kolay Ulaşım"]], "services": [["Kedi & Köpek Muayene ve Aşı", "Yavru ve yetişkin evcil dostlarınız için karma, kuduz, iç-dış parazit ve koruyucu hekimlik."], ["Cerrahi & Acil Müdahale", "Kısırlaştırma, yumuşak doku cerrahisi, yara bakımı ve acil veteriner sağlık desteği."], ["Pet Bakım & Beslenme Danışmanlığı", "Irka ve yaşa özel mama seçimi, tüy/tırnak bakımı ve sağlıklı gelişim takibi."]], "pitch_hook": "evcil hayvan sahipleri Google'da '{ilce} veteriner' aradığında kliniğinize güvenle ulaşıp randevu alabilsin"}, "diyetisyen": {"label": "Beslenme ve Diyet Danışmanlığı", "primary": "#14532d", "accent": "#16a34a", "accent_soft": "#dcfce7", "cta_wa": "WhatsApp'tan Randevu Al", "cta_call": "Ön Görüşme İçin Ara", "wa_prefill": "Merhaba {ad}, beslenme ve diyet danışmanlığı için randevu ve bilgi almak istiyorum.", "img": "img/diyetisyen.jpg", "img_caption": "Bilimsel, Sürdürülebilir & Kişiye Özel Beslenme Programları", "stats": [["Danışmanlık", "Yüz Yüze & Online"], ["Ölçüm", "Profesyonel Vücut Analizi"], ["Takip", "Haftalık Birebir Kontrol"], ["Program", "Yasaksız & Sürdürülebilir"]], "services": [["Sağlıklı Kilo Verme & Alma", "Yaşam tarzınıza ve kan tahlillerinize uygun, aç kalmadan kalıcı sonuç veren beslenme listeleri."], ["Hastalıklarda Tıbbi Beslenme", "İnsülin direnci, diyabet, tiroid, PCOS ve sindirim sorunlarına yönelik uzman beslenme desteği."], ["Gebelik, Emzirme & Sporcu Beslenmesi", "Anne-bebek sağlığı ve spor performansınız için bilimsel kalori ve makro planlaması."]], "pitch_hook": "Google'da '{ilce} diyetisyen' arayan danışanlar uzmanlığınızı görüp tek tıkla WhatsApp'tan randevu oluşturabilsin"}, "cambalkon": {"label": "Cam Balkon, PVC & Alüminyum Sistemleri", "primary": "#1e293b", "accent": "#b45309", "accent_soft": "#fef3c7", "cta_wa": "Ücretsiz Ölçü & Fiyat Al", "cta_call": "Hemen Ara & Keşif İste", "wa_prefill": "Merhaba {ad}, cam balkon / PVC için ücretsiz ölçü ve fiyat teklifi almak istiyorum.", "img": "img/cambalkon.jpg", "img_caption": "Dört Mevsim Yalıtım, Temperli Cam & Kusursuz Montaj", "stats": [["Keşif & Ölçü", "Tamamen Ücretsiz"], ["Malzeme", "Isıcamlı & Temperli Cam"], ["Montaj", "Temiz & Zamanında Teslim"], ["Garanti", "İmalat ve Montaj Garantili"]], "services": [["Isıcamlı & Katlanır Cam Balkon", "Balkonunuzu dört mevsim keyifle kullanabileceğiniz, yüksek ısı ve ses yalıtımlı modern cam balkonlar."], ["PVC Pencere & Kapı Sistemleri", "Kışın sıcak, yazın serin evler için üst sınıf profil ve çift cam PVC doğrama imalatı."], ["Duşakabin, Sineklik & Kış Bahçesi", "Özel ölçü pileli sineklik, temperli duşakabin ve villa/teras kış bahçesi uygulamaları."]], "pitch_hook": "evine cam balkon veya PVC yaptıracak müşteriler Google'da '{ilce} cam balkon' aradığında doğrudan sizden ölçü istesin"}, "mobilya": {"label": "Özel Tasarım Mobilya & Mutfak İmalatı", "primary": "#292524", "accent": "#b45309", "accent_soft": "#fef3c7", "cta_wa": "WhatsApp'tan Teklif Al", "cta_call": "Ücretsiz Ölçü İçin Ara", "wa_prefill": "Merhaba {ad}, özel ölçü mutfak dolabı / mobilya imalatı hakkında bilgi ve fiyat almak istiyorum.", "img": "img/mobilya.jpg", "img_caption": "Evinize Özel 3D Ölçü, Usta İşçilik & Modern Tasarım", "stats": [["Ölçü & Tasarım", "Ücretsiz Yerinde Keşif"], ["Malzeme", "1. Sınıf MDF & Aksesuar"], ["Üretim", "Kendi Atölyemizden Direkt"], ["Teslimat", "Söz Verilen Günde Montaj"]], "services": [["Özel Ölçü Mutfak Dolabı", "Akrilik, lake ve modern ahşap dokulu, frenli sistemli ve uzun ömürlü mutfak tasarımları."], ["Gardırop, Vestiyer & Giyinme Odası", "Evinizin her santimetresini verimli kullanan şık sürgülü dolap, portmanto ve TV üniteleri."], ["İç Oda Kapısı & Komple Tadilat", "Lake ve ahşap iç kapı imalatı ile anahtar teslim ev dekorasyon çözümleri."]], "pitch_hook": "mutfak dolabı ve özel mobilya yaptıracak müşteriler işlerinizi şık bir vitrinde görüp sizden keşif isteyebilsin"}, "guzellik": {"label": "Güzellik Merkezi & Cilt Bakımı", "primary": "#4c1d3d", "accent": "#be185d", "accent_soft": "#fce7f3", "cta_wa": "WhatsApp'tan Randevu Al", "cta_call": "Bilgi & Randevu İçin Ara", "wa_prefill": "Merhaba {ad}, cilt bakımı / güzellik hizmetleriniz hakkında bilgi ve randevu almak istiyorum.", "img": "img/guzellik.jpg", "img_caption": "Hijyenik Stüdyo, Modern Cihazlar & Uzman Estetisyenler", "stats": [["Ortam", "Hijyenik & Ferah Stüdyo"], ["Cihazlar", "Yeni Nesil Teknoloji"], ["Randevu", "Hızlı WhatsApp Rezervasyon"], ["Memnuniyet", "Kişiye Özel Bakım Planı"]], "services": [["Profesyonel Cilt Bakımı", "Hydrafacial, medikal cilt temizliği, leke ve nem bakımıyla ışıldayan sağlıklı bir cilt."], ["Lazer Epilasyon & Bölgesel Bakım", "Konforlu, acısız ve etkili yeni nesil cihazlarla kişiye özel seans planlaması."], ["Kaş, Kirpik & Kalıcı Makyaj", "Doğal görünümünüzü öne çıkaran kirpik lifting, kaş laminasyonu ve protez tırnak uygulamaları."]], "pitch_hook": "Google'da '{ilce} güzellik merkezi' arayan hanımlar salonunuzu kurumsal vitrinde görüp hemen WhatsApp'tan randevu alabilsin"}, "dugun": {"label": "Düğün, Nişan & Özel Davet Salonu", "primary": "#3b1d3f", "accent": "#a21caf", "accent_soft": "#fae8ff", "cta_wa": "Tarih & Fiyat Bilgisi Al", "cta_call": "Salon Ziyareti İçin Ara", "wa_prefill": "Merhaba {ad}, düğün/nişan organizasyonu için tarih müsaitliği ve paket fiyatları hakkında bilgi almak istiyorum.", "img": "img/dugun.jpg", "img_caption": "Işıltılı Atmosfer, Geniş Kapasite & Kusursuz Organizasyon", "stats": [["Organizasyon", "Düğün, Nişan & Kına"], ["Ses & Işık", "Profesyonel Sahne Sistemi"], ["İkram & Servis", "Güler Yüzlü Deneyimli Ekip"], ["Konum", "{ilce} Geniş Otoparklı"]], "services": [["Düğün & Davet Organizasyonu", "Hayalinizdeki düğün için özel gelin yolu, şık masa süsleme, canlı müzik ve eksiksiz servis."], ["Kına Gecesi & Nişan Paketleri", "Taht, kaftan, nedime ekibi ve konsept süslemelerle unutulmaz kına ve nişan geceleri."], ["Fotoğraf, Video & İkram Hizmeti", "Profesyonel çekim ekibi ve taze ikram menüleriyle misafirlerinize kusursuz bir akşam."]], "pitch_hook": "düğün salonu arayan çiftler Google'da '{ilce} düğün salonu' yazdığında salonunuzu inceleyip tek tıkla tarih sorabilsin"}, "fotograf": {"label": "Profesyonel Fotoğraf & Video Stüdyosu", "primary": "#18181b", "accent": "#d97706", "accent_soft": "#fef3c7", "cta_wa": "Çekim Paketi & Fiyat Sor", "cta_call": "Rezervasyon İçin Ara", "wa_prefill": "Merhaba {ad}, düğün/dış çekim ve stüdyo paketleriniz hakkında bilgi almak istiyorum.", "img": "img/fotograf.jpg", "img_caption": "En Özel Anlarınızı Sinematik Kalitede Ölümsüzleştiriyoruz", "stats": [["Ekipman", "4K Sinematik Kamera & Drone"], ["Çekim", "Dış Çekim & Stüdyo"], ["Teslimat", "Özel Tasarım Panoramik Albüm"], ["Deneyim", "{ilce} Güvenilir Stüdyo"]], "services": [["Düğün Dış Çekimi & Hikaye Klibi", "Gün batımı ışığında doğal pozlar, drone çekimi ve sinematik düğün hikayesi klipleri."], ["Stüdyo Portre, Aile & Bebek Çekimi", "Özel stüdyo ışıklarıyla nişan, mezuniyet, yeni doğan ve biyometrik fotoğraf çekimleri."], ["Lüks Albüm & Baskı Tasarımı", "Yıllarca solmayan 1. sınıf panoramik albümler, kanvas tablolar ve dijital galeri teslimi."]], "pitch_hook": "düğün ve dış çekim arayan çiftler Google'da '{ilce} fotoğrafçı' yazdığında doğrudan sizden paket fiyatı alabilsin"}, "mimarlik": {"label": "Mimarlık, Mühendislik & Proje Ofisi", "primary": "#0f172a", "accent": "#2563eb", "accent_soft": "#dbeafe", "cta_wa": "WhatsApp'tan Proje Görüş", "cta_call": "Ofisi Hemen Ara", "wa_prefill": "Merhaba {ad}, mimari/mühendislik proje ve danışmanlık hizmetleriniz hakkında görüşmek istiyorum.", "img": "img/mimarlik.jpg", "img_caption": "Estetik Tasarım, Güvenli Mühendislik & Anahtar Teslim Proje", "stats": [["Tasarım", "3D Görselleştirme & Proje"], ["Mühendislik", "Deprem Yönetmeliğine Tam Uyum"], ["Süreç", "Ruhsat & İskan Takibi"], ["Hizmet Bölgesi", "{ilce} & Kahramanmaraş"]], "services": [["Mimari & Statik Proje Tasarımı", "Konut, villa ve ticari yapılar için estetik, fonksiyonel ve güncel yönetmeliklere uygun projeler."], ["3D İç Mimarlık & Cephe Tasarımı", "Uygulama öncesi birebir fotogerçekçi 3D görsellerle yaşam ve çalışma alanlarınızı planlıyoruz."], ["Ruhsat, Şantiye & Yapı Danışmanlığı", "Belediye ruhsat süreçlerinden şantiye kontrolüne kadar uçtan uca teknik mühendislik desteği."]], "pitch_hook": "proje ve yapı yaptıracak yatırımcılar Google'da '{ilce} mimarlık' aradığında ofisinizin kurumsal vitriniyle karşılaşsın"}, "harita": {"label": "Harita Mühendislik & İmar Danışmanlığı", "primary": "#0f172a", "accent": "#0d9488", "accent_soft": "#ccfbf1", "cta_wa": "WhatsApp'tan Bilgi Al", "cta_call": "Hemen Ara & Randevu Al", "wa_prefill": "Merhaba {ad}, arsa ölçümü / harita mühendislik işlemleri hakkında bilgi almak istiyorum.", "img": "img/harita.jpg", "img_caption": "Hassas Ölçüm Cihazları & Hızlı Tapu-Kadastro Çözümleri", "stats": [["Ölçüm", "Milimetrik GPS & Total Station"], ["Süreç", "Hızlı Kadastro & Belediye Takibi"], ["Uzmanlık", "İfraz, Tevhit & Aplikasyon"], ["Hizmet Bölgesi", "{ilce} & Çevre İlçeler"]], "services": [["Aplikasyon & Sınır Tespiti", "Arsa ve tarlalarınızın resmi tapu sınırlarının yüksek hassasiyetli cihazlarla yerinde belirlenmesi."], ["İfraz, Tevhit & Yola Terk İşlemleri", "Parsel bölme, birleştirme ve imar uygulamalarının tüm resmi dosya ve onay süreçleri."], ["Halihazır Harita & Şantiye Ölçümleri", "İnşaat projeleri için plankote, tus, kübaj hesabı ve vaziyet planı hazırlama."]], "pitch_hook": "arsa ölçümü ve ifraz yaptıracak vatandaşlar Google'da '{ilce} harita mühendisi' aradığında size doğrudan ulaşsın"}, "musavir": {"label": "Serbest Muhasebeci Mali Müşavirlik", "primary": "#1e293b", "accent": "#1d4ed8", "accent_soft": "#dbeafe", "cta_wa": "WhatsApp'tan Danışın", "cta_call": "Ofisi Hemen Ara", "wa_prefill": "Merhaba {ad}, şirket kuruluşu / mali müşavirlik hizmetleriniz hakkında ön görüşme talep ediyorum.", "img": "img/musavir.jpg", "img_caption": "Güvenilir Vergi Danışmanlığı & Kurumsal Mali Yönetim", "stats": [["Uzmanlık", "Şirket Kuruluşu & Vergi"], ["Dijital", "E-Fatura & E-Defter Uyumu"], ["Destek", "SGK, Teşvik & Beyanname"], ["Bölge", "{ilce} & Online Hizmet"]], "services": [["Şirket Kuruluşu & Yapılandırma", "Şahıs, Limited ve Anonim şirket kuruluş işlemlerinin hızlı, eksiksiz ve avantajlı şekilde tamamlanması."], ["Vergi, E-Defter & Beyanname Takibi", "Güncel mevzuata tam uyumlu muhasebe tutumu, KDV, muhtasar ve geçici vergi planlaması."], ["SGK, Bordro & Devlet Teşvikleri", "Personel bordrolama, istihdam teşvikleri ve KOSGEB/mali raporlama danışmanlığı."]], "pitch_hook": "yeni şirket kuracak esnaf ve girişimciler Google'da '{ilce} mali müşavir' aradığında kurumsal sitenizden size ulaşsın"}};
+    const params = new URLSearchParams(window.location.search);
+    const slug = (params.get("firma") || params.get("emlak") || window.location.hash.replace(/^#/, "") || "").trim().toLowerCase();
+    const lead = LEADS.find(x => x.slug === slug);
+    const app = document.getElementById("app");
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[m]);
+    }
+
+    if (!lead) {
+      let activeGroup = 0;
+      function renderDirectory() {
+        const filtered = activeGroup === 0 ? LEADS : LEADS.filter(x => x.grup === activeGroup);
+        const groups = [
+          [0, "Tümü (" + LEADS.length + ")"],
+          [1, "1. Acil Servis & Usta"],
+          [2, "2. Diş, Veteriner & Sağlık"],
+          [3, "3. Cam Balkon & Mobilya"],
+          [4, "4. Güzellik, Düğün & Fotoğraf"],
+          [5, "5. Mimarlık & Mali Müşavirlik"],
+        ];
+        app.innerHTML = `
+          <div class="topbar"><strong>Afşin &amp; Elbistan Yerel İşletme Demo Vitrini</strong> — 5 Sektör • 36 Gerçek İşletme</div>
+          <section>
+            <h1 style="font-size:30px;margin-bottom:8px;color:#0f172a;">Afşin &amp; Elbistan Fotoğraflı Demo Siteleri</h1>
+            <p class="sec-sub">Her sektöre özel gerçekçi fotoğraflar, renk paleti, WhatsApp randevu/teklif ve Google Harita entegrasyonu.</p>
+            <div class="tabs">
+              ${groups.map(([g, lbl]) => `<button class="tab-btn ${activeGroup === g ? "active" : ""}" onclick="setGroup(${g})">${lbl}</button>`).join("")}
+            </div>
+            <div class="grid-auto">
+              ${filtered.map(ld => {
+                const th = THEMES[ld.sektor];
+                return `
+                  <a class="card" href="?firma=${ld.slug}">
+                    <img class="card-thumb" src="${th.img}" alt="${esc(ld.ad)}" loading="lazy" />
+                    <span class="tag" style="color:${th.accent};background:${th.accent_soft};">Grup ${ld.grup} • ${esc(ld.ilce)}</span>
+                    <h3>${esc(ld.ad)}</h3>
+                    <p>${esc(th.label)}<br><strong>${esc(ld.telefon)}</strong></p>
+                    <span class="card-link">Demoyu Aç →</span>
+                  </a>`;
+              }).join("")}
+            </div>
+          </section>`;
+      }
+      window.setGroup = function(g) { activeGroup = g; renderDirectory(); };
+      renderDirectory();
+    } else {
+      const th = THEMES[lead.sektor];
+      document.documentElement.style.setProperty("--primary", th.primary);
+      document.documentElement.style.setProperty("--accent", th.accent);
+      document.documentElement.style.setProperty("--accent-soft", th.accent_soft);
+      document.title = `${lead.ad} | ${lead.ilce} ${th.label}`;
+
+      const telClean = lead.telefon.replace(/\D/g, "").replace(/^0/, "");
+      const telHref = telClean ? `tel:+90${telClean}` : "#";
+      const waPrefill = th.wa_prefill.replace("{ad}", lead.ad);
+      const waHref = lead.wa ? `https://wa.me/${lead.wa}?text=${encodeURIComponent(waPrefill)}` : telHref;
+      const waLabel = lead.wa ? th.cta_wa : th.cta_call;
+      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lead.ad + " " + lead.adres)}`;
+
+      app.innerHTML = `
+        <div class="topbar">
+          <strong>${esc(lead.ad)}</strong> — ${esc(lead.ilce)} / Kahramanmaraş &nbsp;|&nbsp; Direkt Hat: <a href="${telHref}"><strong>${esc(lead.telefon)}</strong></a>
+        </div>
+        <header>
+          <div class="nav-wrap">
+            <div class="brand">${esc(lead.ad)} <span>•</span></div>
+            <a class="nav-cta" href="${telHref}">📞 ${esc(lead.telefon)}</a>
+          </div>
+        </header>
+
+        <section class="hero" style="max-width:none;">
+          <div class="hero-inner">
+            <div>
+              <div class="badge">📍 ${esc(lead.ilce)} • ${esc(th.label)}</div>
+              <h1>${esc(lead.vurgu)}</h1>
+              <p>${esc(lead.ad)} olarak ${esc(lead.ilce)} ve çevresinde güvenilir, hızlı ve kaliteli hizmet sunuyoruz. Bilgi, fiyat veya randevu için tek tıkla doğrudan bize ulaşabilirsiniz.</p>
+              <div class="btn-row">
+                <a class="btn-wa" href="${waHref}" target="_blank" rel="noopener">💬 ${esc(waLabel)}</a>
+                <a class="btn-call" href="${telHref}">📞 ${esc(th.cta_call)}</a>
+              </div>
+            </div>
+            <div class="hero-photo-wrap">
+              <img src="${th.img}" alt="${esc(lead.ad)} — ${esc(th.label)}" />
+              <div class="hero-photo-caption">
+                <span>${esc(th.img_caption)}</span>
+                <span class="pill">${esc(lead.ilce)}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="stats-bar">
+          <div class="stats-grid">
+            ${th.stats.map(([k, v]) => `
+              <div class="stat-item">
+                <div class="k">${esc(k)}</div>
+                <div class="v">${esc(v.replace("{ilce}", lead.ilce))}</div>
+              </div>`).join("")}
+          </div>
+        </div>
+
+        <section>
+          <h2 class="sec-title">Hizmetlerimiz</h2>
+          <p class="sec-sub">${esc(lead.ilce)} bölgesinde ihtiyaçlarınıza özel profesyonel çözümler.</p>
+          <div class="grid-3">
+            ${th.services.map(([t, d], i) => `
+              <div class="card">
+                <span class="tag">0${i + 1} • Hizmet</span>
+                <h3>${esc(t)}</h3>
+                <p>${esc(d.replace("{ilce}", lead.ilce))}</p>
+                <a class="card-link" href="${waHref}" target="_blank" rel="noopener">Bilgi &amp; Randevu Al →</a>
+              </div>`).join("")}
+          </div>
+        </section>
+
+        <section style="padding-top:10px;">
+          <div class="cta-box">
+            <div>
+              <h2 style="font-size:24px;margin-bottom:4px;">Hemen Bilgi veya Randevu Almak İster misiniz?</h2>
+              <p>${esc(lead.ad)} ekibiyle doğrudan telefon veya WhatsApp üzerinden iletişime geçin.</p>
+            </div>
+            <div class="btn-row">
+              <a class="btn-wa" href="${waHref}" target="_blank" rel="noopener">💬 ${esc(waLabel)}</a>
+              <a class="btn-call" href="${mapsUrl}" target="_blank" rel="noopener">🗺️ Yol Tarifi</a>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="sec-title">İletişim &amp; Konum</h2>
+          <p class="sec-sub">Bizi arayabilir, WhatsApp'tan yazabilir veya haritadan yol tarifi alabilirsiniz.</p>
+          <div class="contact-grid">
+            <div class="card">
+              <span class="tag">Telefon &amp; WhatsApp</span>
+              <h3>${esc(lead.telefon)}</h3>
+              <p>Hızlı bilgi, fiyat teklifi ve randevu talepleriniz için doğrudan ulaşabilirsiniz.</p>
+              <div class="btn-row">
+                <a class="btn-wa" style="padding:10px 16px;font-size:14px;" href="${waHref}" target="_blank" rel="noopener">💬 WhatsApp</a>
+                <a class="btn-call" style="padding:10px 16px;font-size:14px;border:1px solid var(--border);" href="${telHref}">📞 Ara</a>
+              </div>
+            </div>
+            <div class="card">
+              <span class="tag">Adres</span>
+              <h3>${esc(lead.ilce)} / Kahramanmaraş</h3>
+              <p>${esc(lead.adres)}</p>
+              <a class="card-link" href="${mapsUrl}" target="_blank" rel="noopener">📍 Google Haritalar'da Aç →</a>
+            </div>
+          </div>
+        </section>
+
+        <footer>
+          <strong>${esc(lead.ad)}</strong> • ${esc(lead.adres)}<br />
+          Bu sayfa ${esc(lead.ad)} için hazırlanmış mobil uyumlu web sitesi önizlemesidir.
+        </footer>
+
+        <a class="floating-wa" href="${waHref}" target="_blank" rel="noopener">💬 ${esc(waLabel)}</a>
+      `;
+    }
+  </script>
+</body>
+</html>
