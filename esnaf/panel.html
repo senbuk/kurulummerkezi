@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afşin–Elbistan 5 Sektör WhatsApp Satış Kokpiti (36 İşletme)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; padding: 24px 16px 60px; }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .top { background: #1e293b; border: 1px solid #334155; border-radius: 18px; padding: 22px; margin-bottom: 20px; }
+    h1 { font-size: 24px; margin-bottom: 6px; }
+    .sub { color: #94a3b8; font-size: 14px; margin-bottom: 16px; }
+    .controls { display: grid; grid-template-columns: 1fr 180px auto; gap: 10px; align-items: end; }
+    label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
+    input { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; }
+    .btn { padding: 11px 16px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+    .btn-primary { background: #f59e0b; color: #0f172a; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-demo { background: #334155; color: #fff; }
+    .btn-copy { background: #1e40af; color: #fff; }
+    .btn-done { background: #0f172a; color: #94a3b8; border: 1px solid #334155; }
+    .btn-done.sent { background: #065f46; color: #d1fae5; border-color: #10b981; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab { padding: 9px 14px; border-radius: 999px; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .tab.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 16px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .card.is-sent { opacity: 0.62; border-color: #10b981; }
+    .card-head { display: flex; gap: 12px; align-items: center; }
+    .thumb { width: 72px; height: 54px; object-fit: cover; border-radius: 10px; flex-shrink: 0; border: 1px solid #334155; }
+    .meta { font-size: 12px; color: #94a3b8; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(245,158,11,0.16); color: #fbbf24; margin-right: 6px; }
+    .msg { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 10px; font-size: 12.5px; color: #cbd5e1; line-height: 1.5; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    @media (max-width: 760px) { .controls { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>🚀 Afşin–Elbistan 5 Sektör WhatsApp Satış Kokpiti (36 İşletme)</h1>
+      <p class="sub">1) <strong>esnaf_yayin.zip</strong> dosyasını <a href="https://app.netlify.com/drop" target="_blank" style="color:#fbbf24;text-decoration:underline;">app.netlify.com/drop</a> adresine sürükle-bırak. 2) Oluşan canlı URL'yi aşağıya yapıştır — tüm 36 WhatsApp mesajı otomatik güncellenir!</p>
+      <div class="controls">
+        <div>
+          <label>Canlı Demo Site URL'si (Netlify / Cloudflare)</label>
+          <input id="baseUrl" type="text" placeholder="https://ornek-site.netlify.app" />
+        </div>
+        <div>
+          <label>Açılış Fiyatı</label>
+          <input id="priceInput" type="text" value="4.500 TL" />
+        </div>
+        <button class="btn btn-primary" onclick="saveAndRender()">Linkleri Güncelle</button>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script>
+    const LEADS = [{"no": 1, "grup": 1, "grup_ad": "Acil Servis & Usta", "sektor": "cekici", "slug": "baspinar-oto-cekici", "ad": "Başpınar Oto Çekici", "ilce": "Afşin", "telefon": "0543 281 28 00", "wa": "905432812800", "adres": "Afşin Sanayi Sitesi, Afşin / Kahramanmaraş", "vurgu": "Afşin ve Çevresinde 7/24 Hızlı, Sigortalı Oto Kurtarma & Yol Yardım", "sektor_label": "7/24 Oto Kurtarma & Yol Yardım", "img": "img/cekici.jpg", "pitch_hook": "yolda kalan sürücüler Google'da 'Afşin çekici' yazdığında doğrudan sizi tek tıkla arayabilsin"}, {"no": 2, "grup": 1, "grup_ad": "Acil Servis & Usta", "sektor": "cekici", "slug": "menderes-kizilay-oto-kurtarici", "ad": "Menderes Kızılay Oto Kurtarıcı", "ilce": "Afşin", "telefon": "0545 360 54 25", "wa": "905453605425", "adres": "Sevindikli / Afşin Merkez, Afşin / Kahramanmaraş", "vurgu": "Gece Gündüz 15 Dakikada Yanınızda — Güvenli Araç Taşıma ve Kurtarma", "sektor_label": "7/24 Oto Kurtarma & Yol Yardım", "img": "img/cekici.jpg", "pitch_hook": "yolda kalan sürücüler Google'da 'Afşin çekici' yazdığında doğrudan sizi tek tıkla arayabilsin"}, {"no": 3, "grup": 1, "grup_ad": "Acil Servis & Usta", "sektor": "nakliyat", "slug": "afsinliler-evden-eve-nakliyat", "ad": "Afşinliler Evden Eve Nakliyat", "ilce": "Afşin", "telefon": "0541 661 78 40", "wa": "905416617840", "adres": "Afşin Merkez, Afşin / Kahramanmaraş", "vurgu": "Asansörlü, Sigortalı ve Özenli Ambalajlı Evden Eve Taşımacılık", "sektor_label": "Asansörlü & Sigortalı Evden Eve Nakliyat", "img": "img/nakliyat.jpg", "pitch_hook": "taşınacak aileler Google'da 'Afşin evden eve nakliyat' aradığında doğrudan sizden teklif alsın"}, {"no": 4, "grup": 1, "grup_ad": "Acil Servis & Usta", "sektor": "kombi", "slug": "turan-teknik-kombi-servisi", "ad": "Turan Teknik Kombi Servisi", "ilce": "Elbistan", "telefon": "0546 526 46 90", "wa": "905465264690", "adres": "Elbistan Merkez, Elbistan / Kahramanmaraş", "vurgu": "Elbistan'da Aynı Gün Kombi Arıza Tamiri, Yıllık Bakım ve Petek Temizliği", "sektor_label": "Kombi, Klima & Isı Pompası Teknik Servisi", "img": "img/kombi.jpg", "pitch_hook": "kombisi bozulan müşteriler Google'da 'Elbistan kombi servisi' yazdığında ilk sizin telefonunuz çıksın"}, {"no": 5, "grup": 1, "grup_ad": "Acil Servis & Usta", "sektor": "kombi", "slug": "ahmet-adil-dogan-kombi-isi-pompasi", "ad": "Ahmet Adil Doğan Kombi & Isı Pompası", "ilce": "Elbistan", "telefon": "0532 100 78 06", "wa": "905321007806", "adres": "Elbistan Merkez, Elbistan / Kahramanmaraş", "vurgu": "Kombi, Isı Pompası ve Doğalgaz Tesisatında Garantili Teknik Servis", "sektor_label": "Kombi, Klima & Isı Pompası Teknik Servisi", "img": "img/kombi.jpg", "pitch_hook": "kombisi bozulan müşteriler Google'da 'Elbistan kombi servisi' yazdığında ilk sizin telefonunuz çıksın"}, {"no": 6, "grup": 1, "grup_ad": "Acil Servis & Usta", "sektor": "cilingir", "slug": "umut-anahtar-cilingir", "ad": "Umut Anahtar & Çilingir", "ilce": "Elbistan", "telefon": "0542 732 83 51", "wa": "905427328351", "adres": "Elbistan Merkez, Elbistan / Kahramanmaraş", "vurgu": "7/24 Hasarsız Kapı Açma, Oto Anahtar ve Yüksek Güvenlikli Kilit Değişimi", "sektor_label": "7/24 Acil Çilingir & Anahtarcı", "img": "img/cilingir.jpg", "pitch_hook": "kapıda kalanlar Google'da 'Elbistan çilingir' aradığında tek dokunuşla sizi arasın"}, {"no": 7, "grup": 1, "grup_ad": "Acil Servis & Usta", "sektor": "cilingir", "slug": "ebrar-kilit-cilingir", "ad": "Ebrar Kilit & Çilingir", "ilce": "Elbistan", "telefon": "0535 241 05 90", "wa": "905352410590", "adres": "Elbistan Merkez, Elbistan / Kahramanmaraş", "vurgu": "Elbistan'da 15 Dakikada Acil Çilingir, Çelik Kapı ve Kasa Kilit Çözümleri", "sektor_label": "7/24 Acil Çilingir & Anahtarcı", "img": "img/cilingir.jpg", "pitch_hook": "kapıda kalanlar Google'da 'Elbistan çilingir' aradığında tek dokunuşla sizi arasın"}, {"no": 8, "grup": 2, "grup_ad": "Diş Kliniği, Veteriner & Sağlık", "sektor": "dis", "slug": "ozel-afsin-uzman-dis-poliklinigi", "ad": "Özel Afşin Uzman Diş Polikliniği", "ilce": "Afşin", "telefon": "0554 011 54 57", "wa": "905540115457", "adres": "Yeşilyurt Mah. Müftü Salim Cad. No:15, Afşin / Kahramanmaraş", "vurgu": "Afşin'de Modern İmplant, Zirkonyum, Estetik Gülüş Tasarımı ve Ağrısız Tedavi", "sektor_label": "Ağız ve Diş Sağlığı Kliniği", "img": "img/dis.jpg", "pitch_hook": "Google'da 'Afşin diş kliniği' arayan hastalar kliniğinizin modern yüzünü görüp tek tıkla WhatsApp'tan randevu alabilsin"}, {"no": 9, "grup": 2, "grup_ad": "Diş Kliniği, Veteriner & Sağlık", "sektor": "dis", "slug": "afsin-gloria-dent", "ad": "Afşin Gloria Dent Ağız ve Diş Sağlığı", "ilce": "Afşin", "telefon": "0532 012 33 46", "wa": "905320123346", "adres": "Gönenler Market Yanı, Afşin / Kahramanmaraş", "vurgu": "Sağlıklı ve Özgüvenli Gülüşler İçin Dijital Diş Hekimliği ve Uzman Kadro", "sektor_label": "Ağız ve Diş Sağlığı Kliniği", "img": "img/dis.jpg", "pitch_hook": "Google'da 'Afşin diş kliniği' arayan hastalar kliniğinizin modern yüzünü görüp tek tıkla WhatsApp'tan randevu alabilsin"}, {"no": 10, "grup": 2, "grup_ad": "Diş Kliniği, Veteriner & Sağlık", "sektor": "veteriner", "slug": "afsin-veteriner-klinigi", "ad": "Afşin Veteriner Kliniği", "ilce": "Afşin", "telefon": "0551 468 01 92", "wa": "905514680192", "adres": "Dedebaba Mah. Osmanbey Sk. No:12/B, Afşin / Kahramanmaraş", "vurgu": "Kedi, Köpek ve Tüm Evcil Dostlarınız İçin Şefkatli Muayene, Aşı ve Tedavi", "sektor_label": "Veteriner Kliniği & Hayvan Sağlığı", "img": "img/veteriner.jpg", "pitch_hook": "evcil hayvan sahipleri Google'da 'Afşin veteriner' aradığında kliniğinize güvenle ulaşıp randevu alabilsin"}, {"no": 11, "grup": 2, "grup_ad": "Diş Kliniği, Veteriner & Sağlık", "sektor": "veteriner", "slug": "afsin-umay-veteriner-klinigi", "ad": "Afşin Umay Veteriner Kliniği", "ilce": "Afşin", "telefon": "0543 803 27 33", "wa": "905438032733", "adres": "Dedebaba Mah. Metehan Sk. No:9/A, Afşin / Kahramanmaraş", "vurgu": "Evcil Hayvan Aşı Takibi, Cerrahi Müdahale ve Koruyucu Veteriner Hekimlik", "sektor_label": "Veteriner Kliniği & Hayvan Sağlığı", "img": "img/veteriner.jpg", "pitch_hook": "evcil hayvan sahipleri Google'da 'Afşin veteriner' aradığında kliniğinize güvenle ulaşıp randevu alabilsin"}, {"no": 12, "grup": 2, "grup_ad": "Diş Kliniği, Veteriner & Sağlık", "sektor": "veteriner", "slug": "turkkahraman-veterinerlik", "ad": "Türkkahraman Veterinerlik", "ilce": "Afşin", "telefon": "0344 511 29 60", "wa": "", "adres": "Dedebaba Mah. Atatürk Cad. No:134, Afşin / Kahramanmaraş", "vurgu": "Afşin'de Güvenilir Hayvan Sağlığı, Muayene, Aşı ve Veteriner Danışmanlığı", "sektor_label": "Veteriner Kliniği & Hayvan Sağlığı", "img": "img/veteriner.jpg", "pitch_hook": "evcil hayvan sahipleri Google'da 'Afşin veteriner' aradığında kliniğinize güvenle ulaşıp randevu alabilsin"}, {"no": 13, "grup": 2, "grup_ad": "Diş Kliniği, Veteriner & Sağlık", "sektor": "veteriner", "slug": "ayhan-kiragil-veteriner-klinigi", "ad": "Ayhan Kıragil Veteriner Kliniği", "ilce": "Elbistan", "telefon": "0344 413 94 71", "wa": "", "adres": "Pınarbaşı Mah. Vatan Cad. No:14 D:2, Elbistan / Kahramanmaraş", "vurgu": "Elbistan'da Evcil Dostlarınız İçin Modern Teşhis, Tedavi ve Aşı Hizmetleri", "sektor_label": "Veteriner Kliniği & Hayvan Sağlığı", "img": "img/veteriner.jpg", "pitch_hook": "evcil hayvan sahipleri Google'da 'Elbistan veteriner' aradığında kliniğinize güvenle ulaşıp randevu alabilsin"}, {"no": 14, "grup": 2, "grup_ad": "Diş Kliniği, Veteriner & Sağlık", "sektor": "diyetisyen", "slug": "diyetisyen-rabia-taskin", "ad": "Diyetisyen Rabia Taşkın", "ilce": "Elbistan", "telefon": "0542 119 46 00", "wa": "905421194600", "adres": "Ceyhan Mah. Dulkadiroğlu Cad. No:75/B, Elbistan / Kahramanmaraş", "vurgu": "Kişiye Özel Sürdürülebilir Beslenme Programı, Vücut Analizi ve Online Takip", "sektor_label": "Beslenme ve Diyet Danışmanlığı", "img": "img/diyetisyen.jpg", "pitch_hook": "Google'da 'Elbistan diyetisyen' arayan danışanlar uzmanlığınızı görüp tek tıkla WhatsApp'tan randevu oluşturabilsin"}, {"no": 15, "grup": 2, "grup_ad": "Diş Kliniği, Veteriner & Sağlık", "sektor": "diyetisyen", "slug": "diyetisyen-kubra-esenceli-cayir", "ad": "Diyetisyen Kübra Esenceli Çayır", "ilce": "Elbistan", "telefon": "0530 660 01 92", "wa": "905306600192", "adres": "Güneşli Mah. Hulusi Efendi Blv. No:13, Elbistan / Kahramanmaraş", "vurgu": "Sağlıklı Kilo Yönetimi, Gebelik & Hastalıklarda Bilimsel Beslenme Danışmanlığı", "sektor_label": "Beslenme ve Diyet Danışmanlığı", "img": "img/diyetisyen.jpg", "pitch_hook": "Google'da 'Elbistan diyetisyen' arayan danışanlar uzmanlığınızı görüp tek tıkla WhatsApp'tan randevu oluşturabilsin"}, {"no": 16, "grup": 3, "grup_ad": "Cam Balkon, PVC & Mobilya", "sektor": "cambalkon", "slug": "alpaylar-cam-balkon-pvc", "ad": "Alpaylar Cam Balkon & PVC", "ilce": "Elbistan", "telefon": "0543 494 29 22", "wa": "905434942922", "adres": "Orhangazi Mah., Elbistan / Kahramanmaraş", "vurgu": "Elbistan'da Isıcamlı Cam Balkon, PVC Pencere ve Alüminyum Doğrama Sistemleri", "sektor_label": "Cam Balkon, PVC & Alüminyum Sistemleri", "img": "img/cambalkon.jpg", "pitch_hook": "evine cam balkon veya PVC yaptıracak müşteriler Google'da 'Elbistan cam balkon' aradığında doğrudan sizden ölçü istesin"}, {"no": 17, "grup": 3, "grup_ad": "Cam Balkon, PVC & Mobilya", "sektor": "cambalkon", "slug": "uzmanlar-cam-balkon-pvc", "ad": "Uzmanlar Cam Balkon & PVC", "ilce": "Elbistan", "telefon": "0543 250 56 65", "wa": "905432505665", "adres": "Cumhuriyet Mah. Gediz Sk., Elbistan / Kahramanmaraş", "vurgu": "Ücretsiz Keşif, Özel Ölçü İmalat ve Temiz Montajla Modern Cam Balkonlar", "sektor_label": "Cam Balkon, PVC & Alüminyum Sistemleri", "img": "img/cambalkon.jpg", "pitch_hook": "evine cam balkon veya PVC yaptıracak müşteriler Google'da 'Elbistan cam balkon' aradığında doğrudan sizden ölçü istesin"}, {"no": 18, "grup": 3, "grup_ad": "Cam Balkon, PVC & Mobilya", "sektor": "cambalkon", "slug": "kristal-cam-balkon-elbistan", "ad": "Kristal Cam Balkon", "ilce": "Elbistan", "telefon": "0536 301 92 60", "wa": "905363019260", "adres": "Kızılcaoba Mah. Kışla Cad. No:96/B, Elbistan / Kahramanmaraş", "vurgu": "Dört Mevsim Kullanım Sunan Katlanır, Sürme ve Isıcamlı Cam Balkon Çözümleri", "sektor_label": "Cam Balkon, PVC & Alüminyum Sistemleri", "img": "img/cambalkon.jpg", "pitch_hook": "evine cam balkon veya PVC yaptıracak müşteriler Google'da 'Elbistan cam balkon' aradığında doğrudan sizden ölçü istesin"}, {"no": 19, "grup": 3, "grup_ad": "Cam Balkon, PVC & Mobilya", "sektor": "cambalkon", "slug": "atlas-pvc-cam-balkon-afsin", "ad": "Atlas PVC & Cam Balkon", "ilce": "Afşin", "telefon": "0535 465 63 80", "wa": "905354656380", "adres": "Kale Mah. Afşinbey Cad. No:17/A, Afşin / Kahramanmaraş", "vurgu": "Afşin'de Yüksek Yalıtımlı PVC Doğrama, Cam Balkon ve Duşakabin Uygulamaları", "sektor_label": "Cam Balkon, PVC & Alüminyum Sistemleri", "img": "img/cambalkon.jpg", "pitch_hook": "evine cam balkon veya PVC yaptıracak müşteriler Google'da 'Afşin cam balkon' aradığında doğrudan sizden ölçü istesin"}, {"no": 20, "grup": 3, "grup_ad": "Cam Balkon, PVC & Mobilya", "sektor": "cambalkon", "slug": "adil-pen-pvc-afsin", "ad": "Adil Pen PVC Sistemleri", "ilce": "Afşin", "telefon": "0544 250 20 23", "wa": "905442502023", "adres": "Eski Sanayi Sitesi 3. Blok No:1, Afşin / Kahramanmaraş", "vurgu": "Uzun Ömürlü PVC Kapı, Pencere, Sineklik ve Cam Balkon İmalatı", "sektor_label": "Cam Balkon, PVC & Alüminyum Sistemleri", "img": "img/cambalkon.jpg", "pitch_hook": "evine cam balkon veya PVC yaptıracak müşteriler Google'da 'Afşin cam balkon' aradığında doğrudan sizden ölçü istesin"}, {"no": 21, "grup": 3, "grup_ad": "Cam Balkon, PVC & Mobilya", "sektor": "mobilya", "slug": "sahin-ahsap-mobilya-dekorasyon", "ad": "Şahin Ahşap Mobilya & Dekorasyon", "ilce": "Elbistan", "telefon": "0542 562 71 52", "wa": "905425627152", "adres": "Orhangazi Mah. Elbistan Sanayi Sitesi, Elbistan / Kahramanmaraş", "vurgu": "Özel Ölçü Mutfak Dolabı, İç Oda Kapısı ve Modern Ev Dekorasyonu", "sektor_label": "Özel Tasarım Mobilya & Mutfak İmalatı", "img": "img/mobilya.jpg", "pitch_hook": "mutfak dolabı ve özel mobilya yaptıracak müşteriler işlerinizi şık bir vitrinde görüp sizden keşif isteyebilsin"}, {"no": 22, "grup": 3, "grup_ad": "Cam Balkon, PVC & Mobilya", "sektor": "mobilya", "slug": "elit-mobilya-dekorasyon-elbistan", "ad": "Elit Mobilya & Dekorasyon", "ilce": "Elbistan", "telefon": "0544 538 94 60", "wa": "905445389460", "adres": "Orhangazi Mah. Sanayi Sitesi 6. Sk. No:2, Elbistan / Kahramanmaraş", "vurgu": "Evinize Özel Tasarım Mutfak, Vestiyer, Giyinme Odası ve TV Ünitesi İmalatı", "sektor_label": "Özel Tasarım Mobilya & Mutfak İmalatı", "img": "img/mobilya.jpg", "pitch_hook": "mutfak dolabı ve özel mobilya yaptıracak müşteriler işlerinizi şık bir vitrinde görüp sizden keşif isteyebilsin"}, {"no": 23, "grup": 3, "grup_ad": "Cam Balkon, PVC & Mobilya", "sektor": "mobilya", "slug": "gevher-mobilya-afsin", "ad": "Gevher Mobilya İmalat", "ilce": "Afşin", "telefon": "0542 239 33 49", "wa": "905422393349", "adres": "Yeni Sanayi Sitesi Sanayi Camii Yanı, Afşin / Kahramanmaraş", "vurgu": "Afşin'de Usta İşçilikle Özel Mutfak Dolabı, Gardırop ve Ahşap Mobilya İmalatı", "sektor_label": "Özel Tasarım Mobilya & Mutfak İmalatı", "img": "img/mobilya.jpg", "pitch_hook": "mutfak dolabı ve özel mobilya yaptıracak müşteriler işlerinizi şık bir vitrinde görüp sizden keşif isteyebilsin"}, {"no": 24, "grup": 4, "grup_ad": "Güzellik, Düğün & Fotoğraf", "sektor": "guzellik", "slug": "tansu-arslaner-guzellik-salonu", "ad": "Tansu Arslaner Güzellik Salonu", "ilce": "Afşin", "telefon": "0546 446 29 20", "wa": "905464462920", "adres": "Eski Ziraat Odası Karşısı, Afşin / Kahramanmaraş", "vurgu": "Afşin'de Profesyonel Cilt Bakımı, Lazer Epilasyon ve Kişisel Bakım Hizmetleri", "sektor_label": "Güzellik Merkezi & Cilt Bakımı", "img": "img/guzellik.jpg", "pitch_hook": "Google'da 'Afşin güzellik merkezi' arayan hanımlar salonunuzu kurumsal vitrinde görüp hemen WhatsApp'tan randevu alabilsin"}, {"no": 25, "grup": 4, "grup_ad": "Güzellik, Düğün & Fotoğraf", "sektor": "dugun", "slug": "prestij-dugun-sarayi-elbistan", "ad": "Prestij Sosyal Tesisleri & Düğün Sarayı", "ilce": "Elbistan", "telefon": "0541 515 32 18", "wa": "905415153218", "adres": "Karaelbistan Mah. Kahramanmaraş Blv. No:54/C, Elbistan / Kahramanmaraş", "vurgu": "Hayalinizdeki Düğün, Nişan ve Özel Davetler İçin Geniş ve Şık Salon", "sektor_label": "Düğün, Nişan & Özel Davet Salonu", "img": "img/dugun.jpg", "pitch_hook": "düğün salonu arayan çiftler Google'da 'Elbistan düğün salonu' yazdığında salonunuzu inceleyip tek tıkla tarih sorabilsin"}, {"no": 26, "grup": 4, "grup_ad": "Güzellik, Düğün & Fotoğraf", "sektor": "dugun", "slug": "salon-eftelya-elbistan", "ad": "Salon Eftelya Kına & Düğün Salonu", "ilce": "Elbistan", "telefon": "0546 846 34 46", "wa": "905468463446", "adres": "Recep Tayyip Erdoğan Bulvarı, Elbistan / Kahramanmaraş", "vurgu": "Unutulmaz Kına Geceleri, Nişan ve Düğün Organizasyonları Tek Çatı Altında", "sektor_label": "Düğün, Nişan & Özel Davet Salonu", "img": "img/dugun.jpg", "pitch_hook": "düğün salonu arayan çiftler Google'da 'Elbistan düğün salonu' yazdığında salonunuzu inceleyip tek tıkla tarih sorabilsin"}, {"no": 27, "grup": 4, "grup_ad": "Güzellik, Düğün & Fotoğraf", "sektor": "dugun", "slug": "elbistan-alyans-dugun-sarayi", "ad": "Elbistan Alyans Düğün Sarayı", "ilce": "Elbistan", "telefon": "0543 830 90 26", "wa": "905438309026", "adres": "Semerkant Cad. Kavaktepe, Elbistan / Kahramanmaraş", "vurgu": "Modern Ses-Işık Sistemi ve Profesyonel Ekiple Kusursuz Düğün Davetleri", "sektor_label": "Düğün, Nişan & Özel Davet Salonu", "img": "img/dugun.jpg", "pitch_hook": "düğün salonu arayan çiftler Google'da 'Elbistan düğün salonu' yazdığında salonunuzu inceleyip tek tıkla tarih sorabilsin"}, {"no": 28, "grup": 4, "grup_ad": "Güzellik, Düğün & Fotoğraf", "sektor": "fotograf", "slug": "foto-saray-afsin", "ad": "Foto Saray Stüdyo", "ilce": "Afşin", "telefon": "0543 477 23 45", "wa": "905434772345", "adres": "Atatürk Cad. Ulu Cami Karşısı, Afşin / Kahramanmaraş", "vurgu": "Düğün Dış Çekimi, Hikaye Klibi, Stüdyo Portre ve Özel Albüm Tasarımı", "sektor_label": "Profesyonel Fotoğraf & Video Stüdyosu", "img": "img/fotograf.jpg", "pitch_hook": "düğün ve dış çekim arayan çiftler Google'da 'Afşin fotoğrafçı' yazdığında doğrudan sizden paket fiyatı alabilsin"}, {"no": 29, "grup": 4, "grup_ad": "Güzellik, Düğün & Fotoğraf", "sektor": "fotograf", "slug": "foto-model-afsin", "ad": "Foto Model Stüdyo", "ilce": "Afşin", "telefon": "0344 511 75 11", "wa": "", "adres": "Elçibey Cad., Afşin / Kahramanmaraş", "vurgu": "Afşin'de Profesyonel Düğün Fotoğrafçılığı, Stüdyo Çekim ve Video Prodüksiyon", "sektor_label": "Profesyonel Fotoğraf & Video Stüdyosu", "img": "img/fotograf.jpg", "pitch_hook": "düğün ve dış çekim arayan çiftler Google'da 'Afşin fotoğrafçı' yazdığında doğrudan sizden paket fiyatı alabilsin"}, {"no": 30, "grup": 5, "grup_ad": "Mimarlık, Mühendislik & Mali Müşavirlik", "sektor": "mimarlik", "slug": "altin-yapi-mimarlik-muhendislik", "ad": "Altın Yapı Mimarlık & Mühendislik", "ilce": "Elbistan", "telefon": "0539 493 46 41", "wa": "905394934641", "adres": "Güneşli Mah. Çağlar Sk. No:4Z2, Elbistan / Kahramanmaraş", "vurgu": "Elbistan'da Mimari Proje, Statik Mühendislik ve Anahtar Teslim Yapı Danışmanlığı", "sektor_label": "Mimarlık, Mühendislik & Proje Ofisi", "img": "img/mimarlik.jpg", "pitch_hook": "proje ve yapı yaptıracak yatırımcılar Google'da 'Elbistan mimarlık' aradığında ofisinizin kurumsal vitriniyle karşılaşsın"}, {"no": 31, "grup": 5, "grup_ad": "Mimarlık, Mühendislik & Mali Müşavirlik", "sektor": "mimarlik", "slug": "goren-muhendislik-ic-mimarlik", "ad": "Gören Mühendislik & İç Mimarlık", "ilce": "Elbistan", "telefon": "0554 780 39 77", "wa": "905547803977", "adres": "TT İş Merkezi Kat:2 D:22, Elbistan / Kahramanmaraş", "vurgu": "3D İç Mimarlık Tasarımı, Mühendislik Projeleri ve Modern Uygulama Çözümleri", "sektor_label": "Mimarlık, Mühendislik & Proje Ofisi", "img": "img/mimarlik.jpg", "pitch_hook": "proje ve yapı yaptıracak yatırımcılar Google'da 'Elbistan mimarlık' aradığında ofisinizin kurumsal vitriniyle karşılaşsın"}, {"no": 32, "grup": 5, "grup_ad": "Mimarlık, Mühendislik & Mali Müşavirlik", "sektor": "mimarlik", "slug": "se-ra-muhendislik-mimarlik", "ad": "Se-Ra Mühendislik & Mimarlık", "ilce": "Afşin", "telefon": "0506 658 34 46", "wa": "905066583446", "adres": "Yeşilyurt Mah. Hükümet Konağı Karşısı, Afşin / Kahramanmaraş", "vurgu": "Afşin'de Estetik Mimari Tasarım, Güvenli Mühendislik ve Ruhsat Proje Süreçleri", "sektor_label": "Mimarlık, Mühendislik & Proje Ofisi", "img": "img/mimarlik.jpg", "pitch_hook": "proje ve yapı yaptıracak yatırımcılar Google'da 'Afşin mimarlık' aradığında ofisinizin kurumsal vitriniyle karşılaşsın"}, {"no": 33, "grup": 5, "grup_ad": "Mimarlık, Mühendislik & Mali Müşavirlik", "sektor": "mimarlik", "slug": "mizan-mimarlik-afsin", "ad": "Mizan Mimarlık", "ilce": "Afşin", "telefon": "0507 962 38 89", "wa": "905079623889", "adres": "Pınarbaşı Mah. Eshab-ı Kehf Cad. Doruk Apt. No:1, Afşin / Kahramanmaraş", "vurgu": "Çağdaş Konut, Ticari Yapı ve İç Mekan Tasarımında Yenilikçi Mimari Çözümler", "sektor_label": "Mimarlık, Mühendislik & Proje Ofisi", "img": "img/mimarlik.jpg", "pitch_hook": "proje ve yapı yaptıracak yatırımcılar Google'da 'Afşin mimarlık' aradığında ofisinizin kurumsal vitriniyle karşılaşsın"}, {"no": 34, "grup": 5, "grup_ad": "Mimarlık, Mühendislik & Mali Müşavirlik", "sektor": "mimarlik", "slug": "karabulut-mimarlik-afsin", "ad": "Karabulut Mimarlık", "ilce": "Afşin", "telefon": "0532 724 34 89", "wa": "905327243489", "adres": "Atatürk Cad. No:2 Kat:2, Afşin / Kahramanmaraş", "vurgu": "Yüksek Mimar Güvencesiyle Konut, Villa ve Ticari Yapı Proje Tasarımı", "sektor_label": "Mimarlık, Mühendislik & Proje Ofisi", "img": "img/mimarlik.jpg", "pitch_hook": "proje ve yapı yaptıracak yatırımcılar Google'da 'Afşin mimarlık' aradığında ofisinizin kurumsal vitriniyle karşılaşsın"}, {"no": 35, "grup": 5, "grup_ad": "Mimarlık, Mühendislik & Mali Müşavirlik", "sektor": "harita", "slug": "serdar-atas-harita-muhendislik", "ad": "Serdar Ataş Harita Mühendislik", "ilce": "Elbistan", "telefon": "0543 830 82 82", "wa": "905438308282", "adres": "Güneşli Mah. Cumhuriyet Cad. No:1, Elbistan / Kahramanmaraş", "vurgu": "Elbistan'da İfraz, Tevhit, Aplikasyon, Halihazır Harita ve İmar Danışmanlığı", "sektor_label": "Harita Mühendislik & İmar Danışmanlığı", "img": "img/harita.jpg", "pitch_hook": "arsa ölçümü ve ifraz yaptıracak vatandaşlar Google'da 'Elbistan harita mühendisi' aradığında size doğrudan ulaşsın"}, {"no": 36, "grup": 5, "grup_ad": "Mimarlık, Mühendislik & Mali Müşavirlik", "sektor": "musavir", "slug": "smmm-cetin-kuzdan-mali-musavirlik", "ad": "SMMM M. Çetin Kuzdan Mali Müşavirlik", "ilce": "Afşin", "telefon": "0505 233 11 67", "wa": "905052331167", "adres": "Atatürk Cad. Belediye Pasajı Kat:2, Afşin / Kahramanmaraş", "vurgu": "Şirket Kuruluşu, Vergi Danışmanlığı, E-Defter ve Kurumsal Muhasebe Hizmetleri", "sektor_label": "Serbest Muhasebeci Mali Müşavirlik", "img": "img/musavir.jpg", "pitch_hook": "yeni şirket kuracak esnaf ve girişimciler Google'da 'Afşin mali müşavir' aradığında kurumsal sitenizden size ulaşsın"}];
+    let activeGroup = 0;
+    const sentSet = new Set(JSON.parse(localStorage.getItem("esnaf_sent_v1") || "[]"));
+    const savedBase = (() => {
+      const v = localStorage.getItem("esnaf_base_url") || "";
+      if (!v || v.includes("kurulummerkezi.com") || v.includes("[CANLI_LINK]")) {
+        localStorage.setItem("esnaf_base_url", "https://senbuk.github.io/kurulummerkezi/esnaf");
+        return "https://senbuk.github.io/kurulummerkezi/esnaf";
+      }
+      return v;
+    })();
+    const savedPrice = localStorage.getItem("esnaf_price") || "4.500 TL";
+    document.getElementById("baseUrl").value = savedBase;
+    document.getElementById("priceInput").value = savedPrice;
+
+    function buildMsg(ld, demoUrl, price) {
+      return `Merhaba ${ld.ad}, ${ld.ilce} bölgesindeki işletmelere hızlı ve mobil uyumlu kurumsal web sitesi hazırlıyorum. Google'da web siteniz görünmediği için ${ld.pitch_hook} diye sizin adınıza fotoğraflı örnek bir taslak çıkardım; 10 saniyede telefonunuzdan inceleyebilirsiniz: ${demoUrl} — Beğenirseniz bugün kendi alan adınızla yayına alalım; domain + 1 yıl yayın dahil açılış fiyatımız ${price}.`;
+    }
+
+    function saveAndRender() {
+      localStorage.setItem("esnaf_base_url", document.getElementById("baseUrl").value.trim().replace(/\/+$/, ""));
+      localStorage.setItem("esnaf_price", document.getElementById("priceInput").value.trim() || "4.500 TL");
+      render();
+    }
+
+    function toggleSent(slug) {
+      if (sentSet.has(slug)) sentSet.delete(slug); else sentSet.add(slug);
+      localStorage.setItem("esnaf_sent_v1", JSON.stringify([...sentSet]));
+      render();
+    }
+
+    function copyText(txt, btn) {
+      navigator.clipboard.writeText(txt);
+      const old = btn.textContent;
+      btn.textContent = "✅ Kopyalandı";
+      setTimeout(() => btn.textContent = old, 1200);
+    }
+
+    function render() {
+      const baseInput = document.getElementById("baseUrl");
+      if (!baseInput.value.trim()) {
+        baseInput.value = "https://senbuk.github.io/kurulummerkezi/esnaf";
+        localStorage.setItem("esnaf_base_url", baseInput.value);
+      }
+      const base = (baseInput.value.trim() || "https://senbuk.github.io/kurulummerkezi/esnaf").replace(/\/+$/, "");
+      const price = document.getElementById("priceInput").value.trim() || "4.500 TL";
+      const groups = [
+        [0, "Tümü (" + LEADS.length + ")"],
+        [1, "1. Acil Servis & Usta (7)"],
+        [2, "2. Diş, Veteriner & Sağlık (8)"],
+        [3, "3. Cam Balkon & Mobilya (8)"],
+        [4, "4. Güzellik, Düğün & Foto (6)"],
+        [5, "5. Mimarlık & Müşavirlik (7)"],
+      ];
+      document.getElementById("tabs").innerHTML = groups.map(([g, lbl]) =>
+        `<button class="tab ${activeGroup === g ? "active" : ""}" onclick="activeGroup=${g};render();">${lbl}</button>`
+      ).join("");
+
+      const filtered = activeGroup === 0 ? LEADS : LEADS.filter(x => x.grup === activeGroup);
+      document.getElementById("grid").innerHTML = filtered.map(ld => {
+        const localDemo = `esnaf_yayin/index.html?firma=${ld.slug}`;
+        const demoUrl = base ? `${base}/?firma=${ld.slug}` : `[CANLI_LINK]/?firma=${ld.slug}`;
+        const msg = buildMsg(ld, demoUrl, price);
+        const waUrl = ld.wa ? `https://wa.me/${ld.wa}?text=${encodeURIComponent(msg)}` : "";
+        const isSent = sentSet.has(ld.slug);
+        return `
+          <div class="card ${isSent ? "is-sent" : ""}">
+            <div class="card-head">
+              <img class="thumb" src="${base}/${ld.img}" alt="${ld.ad}" />
+              <div>
+                <div><span class="pill">#${ld.no} • Grup ${ld.grup}</span><span class="meta">${ld.ilce}</span></div>
+                <div style="font-weight:800;font-size:15px;margin-top:3px;">${ld.ad}</div>
+                <div class="meta">${ld.telefon} • ${ld.sektor_label}</div>
+              </div>
+            </div>
+            <div class="msg">${msg}</div>
+            <div class="actions">
+              <a class="btn btn-demo" href="${base ? demoUrl : localDemo}" target="_blank">👀 Demo</a>
+              ${waUrl ? `<a class="btn btn-wa" href="${waUrl}" target="_blank">💬 WhatsApp</a>` : `<a class="btn btn-demo" href="tel:${ld.telefon.replace(/\s+/g,'')}">📞 Sabit Hat Ara</a>`}
+              <button class="btn btn-copy" onclick='copyText(${JSON.stringify(msg)}, this)'>📋 Kopyala</button>
+              <button class="btn btn-done ${isSent ? "sent" : ""}" onclick="toggleSent('${ld.slug}')">${isSent ? "✅ Gönderildi" : "⬜ İşaretle"}</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+    render();
+  </script>
+</body>
+</html>
